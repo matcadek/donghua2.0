@@ -1,0 +1,7 @@
+{
+  "name": "nuvio-anime-donghua-official",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stremio/Nuvio addon: katalog anime & donghua (AniList) dengan pautan stream rasmi berlesen sahaja"
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime &amp; Donghua • Sumber Rasmi — Addon untuk Nuvio</title>
+<style>
+  :root { --bg:#0b0d14; --card:#141826; --line:#262c42; --txt:#e8ebf5; --dim:#9aa3bd; --acc:#818cf8; --acc2:#e879f9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--txt); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem); }
+  header { text-align: center; padding: clamp(1rem, 4vw, 2.5rem) 0 2rem; }
+  .logo { width: clamp(72px, 14vw, 104px); height: auto; border-radius: 24px; }
+  h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); margin: 1rem 0 .4rem; background: linear-gradient(90deg, var(--acc), var(--acc2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tag { color: var(--dim); font-size: clamp(.95rem, 2.5vw, 1.1rem); max-width: 46rem; margin: 0 auto; }
+  .badge { display: inline-block; margin-top: .9rem; padding: .3rem .9rem; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; color: #34d399; background: rgba(52,211,153,.08); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: clamp(1.1rem, 3vw, 1.8rem); margin: 1.2rem 0; }
+  h2 { font-size: clamp(1.1rem, 3vw, 1.4rem); margin-bottom: .8rem; }
+  .urlbox { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .urlbox code { flex: 1 1 240px; padding: .8rem 1rem; background: #0e1220; border: 1px solid var(--line); border-radius: 10px; font-size: clamp(.85rem, 2.5vw, 1rem); word-break: break-all; color: #c7d2fe; }
+  button { padding: .8rem 1.4rem; border: 0; border-radius: 10px; background: linear-gradient(90deg, var(--acc), var(--acc2)); color: #0b0d14; font-weight: 700; cursor: pointer; font-size: .95rem; }
+  button:active { transform: scale(.98); }
+  ol.steps { padding-left: 1.4rem; } ol.steps li { margin: .45rem 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .7rem; }
+  .pill { background: #0e1220; border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem; font-size: .92rem; }
+  .pill b { color: var(--acc); display: block; }
+  ul.srcs { padding-left: 1.3rem; } ul.srcs li { margin: .5rem 0; }
+  .note { color: var(--dim); font-size: .9rem; margin-top: 1rem; }
+  footer { color: var(--dim); font-size: .85rem; text-align: center; padding: 1.5rem 0 .5rem; }
+  a { color: var(--acc); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="/logo.svg" alt="Logo addon">
+    <h1>Anime &amp; Donghua • Sumber Rasmi</h1>
+    <p class="tag">Addon untuk Nuvio &amp; Stremio: katalog anime dan donghua dari AniList, dengan pautan tontonan <b>rasmi &amp; berlesen sahaja</b> — tiada sumber cetak rompak.</p>
+    <span class="badge">✓ 100% sumber rasmi</span>
+  </header>
+
+  <div class="card">
+    <h2>1. Salin URL manifest</h2>
+    <div class="urlbox">
+      <code id="u">{{MANIFEST_URL}}</code>
+      <button onclick="copy()">Salin</button>
+    </div>
+    <p class="note" id="done" style="display:none">Disalin! Tampal dalam Nuvio sekarang.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Tambah dalam Nuvio</h2>
+    <ol class="steps">
+      <li>Buka <b>Nuvio</b> → <b>Settings</b> → <b>Content &amp; Discovery</b> → <b>Addons</b></li>
+      <li>Tekan <b>Add Addon</b> dan tampal URL manifest di atas</li>
+      <li>Tekan <b>Install Addon</b> — katalog baru akan muncul dalam Discover</li>
+      <li>(Nuvio TV: <b>Settings → Addons</b>, langkah sama)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>3. Katalog yang disediakan</h2>
+    <div class="grid">
+      <div class="pill"><b>Anime Trending</b>tengok apa yang panas sekarang</div>
+      <div class="pill"><b>Anime Paling Popular</b>kelasik & kegemaran semua</div>
+      <div class="pill"><b>Anime Sedang Tayang</b>musim semasa</div>
+      <div class="pill"><b>Anime Filem</b>movie popular</div>
+      <div class="pill"><b>Donghua Trending</b>animasi China yang tengah viral</div>
+      <div class="pill"><b>Donghua Popular</b>donghua paling ramai tengok</div>
+      <div class="pill"><b>Donghua Filem</b>movie donghua</div>
+    </div>
+    <p class="note">Semua katalog ada sokongan <b>carian</b> — taip tajuk dalam Discover.</p>
+  </div>
+
+  <div class="card">
+    <h2>4. Dari mana sumber stream datang?</h2>
+    <ul class="srcs">
+      <li><b>Crunchyroll</b> — pautan <i>per-episod</i> rasmi (dari data streamingEpisodes AniList) bila tersedia</li>
+      <li><b>Platform berlesen</b> — Crunchyroll, Netflix, WeTV, Tencent Video, iQIYI, Bstation dan lain-lain ikut siri</li>
+      <li><b>YouTube rasmi</b> — <a href="https://www.youtube.com/c/MuseAsia" target="_blank" rel="noopener">Muse Asia</a> &amp; <a href="https://www.youtube.com/c/AniOneAsia" target="_blank" rel="noopener">Ani-One Asia</a> (anime) dan <a href="https://www.youtube.com/@MadeByBilibili" target="_blank" rel="noopener">Made By Bilibili</a> (donghua) — episod penuh percuma &amp; berlesen untuk sebahagian tajuk di Asia Tenggara</li>
+    </ul>
+    <p class="note">Nota: pautan rasmi ini dibuka pada platform masing-masing (sesetengah perlukan langganan/login). Ketersediaan mengikut wilayah — channel YouTube rasmi tertumpu di Asia Tenggara.</p>
+  </div>
+
+  <footer>Addon protocol Stremio-standard • Metadata © AniList • Dibina dengan bantuan ZCode</footer>
+</div>
+<script>
+function copy() {
+  navigator.clipboard.writeText(document.getElementById('u').textContent.trim())
+    .then(() => { document.getElementById('done').style.display = 'block'; })
+    .catch(() => {});
+}
+</script>
+</body>
+</html>
